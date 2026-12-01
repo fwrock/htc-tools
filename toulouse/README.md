@@ -365,6 +365,7 @@ redistributing its derived data.
 │   ├── transit_map.json  transit_routes.json  --transit and/or --rail
 │   ├── city_map.json                          A* graph index
 │   ├── bus_routing_links.json  id_registry.json   internal, not actor files
+├── streets.csv               HTC Link IDs + physical metadata for SimEDaPE
 ├── simulation.json            HTC manifest
 ├── scenario_metadata.json     counters, CRS, input snapshots (path/size/mtime)
 ├── effective_config.json      every resolved option
@@ -486,3 +487,16 @@ HTC Bus Live and the complete small SimEDaPE experiment.
 For a full day with morning/evening demand peaks and complete five-minute link series, use
 `python3 tools/toulouse/generate_day_demo.py` and the
 [full-day guide](../../demos/toulouse-day/README.md).
+
+## SimEDaPE road metadata
+
+Generated scenarios include `streets.csv` for JSON and SQLite actor sources. It
+contains generated HTC Link actor IDs, length (m), actual capacity and free speed
+(m/s), so SimEDaPE does not depend on original MATSim/OSM identifiers. Scenario
+extension refreshes this catalogue from the final Link sources. The HTC UI
+simulation catalogue selects it automatically when the management service
+includes the updated catalogue discovery. Keep the repository's `scripts/` and
+`tools/scenario_common/` helpers with these generators.
+
+For existing scenarios and the exact Beluga repair command, see
+[SimEDaPE road metadata repair](../../docs/SIMEDAPE_ROAD_METADATA.md).

@@ -1,0 +1,56 @@
+{
+  "id": "native-meso-flow-storage-engineering-v1-20261116",
+  "scope": "Car MESO, one-second clock; preserve density-based travel, separate flow/storage and zero-distance origin-end admission",
+  "reservedSeeds": [
+    21801,
+    21827
+  ],
+  "cases": [
+    {
+      "name": "origin-flow",
+      "vehicles": 12,
+      "originFlowVehiclesPerHour": 1800,
+      "otherFlowVehiclesPerHour": 3600,
+      "middleLengthMeters": 300,
+      "horizonSeconds": 600
+    },
+    {
+      "name": "storage",
+      "vehicles": 12,
+      "originFlowVehiclesPerHour": 36000,
+      "otherFlowVehiclesPerHour": 3600,
+      "middleLengthMeters": 15,
+      "horizonSeconds": 600
+    },
+    {
+      "name": "horizon",
+      "vehicles": 30,
+      "originFlowVehiclesPerHour": 180,
+      "otherFlowVehiclesPerHour": 3600,
+      "middleLengthMeters": 300,
+      "horizonSeconds": 110
+    }
+  ],
+  "configuration": {
+    "scheduledDeparture": 100,
+    "flowCapacityFactor": 1,
+    "storageCapacityFactor": 1,
+    "effectiveCellSizeMeters": 7.5,
+    "originPosition": "end",
+    "freeSpeedMetersPerSecond": 10,
+    "originLengthMeters": 100,
+    "destinationLengthMeters": 100,
+    "densityReference": "unchanged numerical source hourly flow, as in the legacy adapter"
+  },
+  "gates": [
+    "No origin link distance counted",
+    "Shared schedules, road routes and vehicle identities",
+    "All selected trips retained, including not departed at horizon",
+    "Origin-flow cases have positive departure delay in each simulator",
+    "Physical occupancy never exceeds configured storage",
+    "Per-link debits obey bounded fractional flow credit without duplicate refills",
+    "All trips complete in non-censored cases in both simulators",
+    "Queued identities survive JSON and independent cold-codec restore"
+  ],
+  "interpretation": "Operational acceptance only; no fitted travel-time threshold or QSim-equivalence assertion. Link-entry holding buffers do not implement upstream retained-footprint spillback."
+}

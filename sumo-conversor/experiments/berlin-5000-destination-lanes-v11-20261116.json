@@ -1,0 +1,51 @@
+{
+  "id": "berlin-5000-destination-lanes-v11-20261116",
+  "name": "Berlin BeST: route-aware HTC destination lanes versus SUMO, 5,000 original vehicles",
+  "output": "tools/sumo-conversor/output/berlin-5000-destination-lanes-v11-20261116",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": [
+    "tools/sumo-conversor/input/berlin/berlin.rou.gz"
+  ],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "lc2013",
+    "signals": "preserve",
+    "micro_entry": "queued",
+    "vehicle_parameters": "source",
+    "speed_factors": "reference",
+    "driver_randomness": "source",
+    "destination_lanes": "route"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/destination-lanes-v1-20261116/engine.jar",
+    "sha256": "a29e0ec4139b67388ddb9446c3dcf32810490e0bb1b1cfc7ba67960e5fd16504",
+    "base_port": 26000,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Development comparison after retaining legal signal-compatible destination connectors and selecting using following-turn lane distance and connector capacity.",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "Same original 5,000 Berlin source vehicles, routes, schedules and paired source driver factors. The new route-aware destination-lane option retains signal-compatible alternatives. Native ranking uses following-turn lane distance, connector capacity and alignment; it does not observe downstream lane occupancy or implement full SUMO best lanes. Differing signal patterns remain restricted. Reserved bounded operational cases passed before this development comparison. No fitted duration threshold or equivalence claim."
+  },
+  "reuse_reference_from": "tools/sumo-conversor/output/berlin-5000-current-20261116/scenario"
+}

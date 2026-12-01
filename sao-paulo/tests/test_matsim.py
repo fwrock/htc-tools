@@ -3,6 +3,7 @@
 import csv
 import contextlib
 import gzip
+import csv
 import json
 import io
 import subprocess
@@ -124,6 +125,13 @@ class NativeMatsimTests(unittest.TestCase):
     def test_native_xml_all_parts_metadata_and_coordinates(self):
         self.run_cli()
         manifest = json.loads((self.out / "simulation.json").read_text())
+        with (self.out / "streets.csv").open() as stream:
+            roads = {row['link']: row for row in csv.DictReader(stream, delimiter=';')}
+        links = self.actors("links")
+        self.assertEqual(set(roads), {str(actor['id']) for actor in links})
+        for actor in links:
+            self.assertAlmostEqual(float(roads[str(actor['id'])]['freespeed']),
+                                   actor['data']['content']['freeSpeed'] / 3.6)
         self.assertIn("São Paulo", manifest["name"])
         self.assertNotIn("Toulouse", manifest["description"])
         self.assertEqual(manifest["dynamicActorTypes"], ["hybrid.actor.Subway"])
@@ -220,9 +228,11 @@ class NativeMatsimTests(unittest.TestCase):
 
     def test_native_sqlite_parts_and_extension(self):
         self.run_cli("--parts", "network", "--output-format", "sqlite")
+        catalogue = (self.out / "streets.csv").read_bytes()
         original = (self.out / "data" / "nodes_0.db").read_bytes()
         self.run_cli("--extend", "--parts", "population", "transit", "rail")
         self.assertEqual((self.out / "data" / "nodes_0.db").read_bytes(), original)
+        self.assertEqual((self.out / "streets.csv").read_bytes(), catalogue)
         self.assertTrue((self.out / "data" / "buses_0.db").is_file())
         manifest = json.loads((self.out / "simulation.json").read_text())
         for source in manifest["actorsDataSources"]:

@@ -44,7 +44,7 @@ def main():
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     (root / "executable.json").write_text(json.dumps({"jar": str(jar), "sha256": digest.hexdigest()}, indent=2))
-    command = [sys.executable, str(htc / "scripts/scenario/run_cluster_validation.py"),
+    command = [sys.executable, str(htc.parent / "htc-scenarios/scripts/scenario/run_cluster_validation.py"),
                "--jar", str(jar), "--simulation", str(output / "native/simulation.json"),
                "--output", str(root / "runtime"), "--nodes", "1", "--timeout", "90",
                "--base-port", str(args.base_port)]

@@ -1,0 +1,43 @@
+{
+  "id": "berlin-5000-original-times-20261114",
+  "name": "Berlin BeST: 5,000 vehicles with original departure times",
+  "output": "tools/sumo-conversor/output/berlin-5000-original-times-20261114",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": ["tools/sumo-conversor/input/berlin/berlin.rou.gz"],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "mobil",
+    "signals": "preserve"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/berlin-fine-execution-20261114/engine.jar",
+    "sha256": "e68b5163c995a5cb515923b95f90ce61e049a93bcdd55b33546417bfe9574bda",
+    "base_port": 20400,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Operational scale experiment on a larger original source-demand cohort",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "The cohort and time window are larger than the 1,000-vehicle experiment. This is not a fixed-window fivefold density intervention or an independent scientific validation. Preserve model differences and report censored, teleported and missing vehicles explicitly."
+  }
+}

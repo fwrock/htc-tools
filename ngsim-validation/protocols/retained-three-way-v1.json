@@ -1,0 +1,77 @@
+{
+  "id": "ngsim-retained-three-way-v1-20261116",
+  "status": "frozen-before-new-predictions",
+  "classification": "Descriptive development benchmark on previously inspected retained observations; not a fresh scientific validation cohort",
+  "cohorts": [
+    {
+      "id": "v2-primary",
+      "archive": "hyperbolic-time-chamber/docs/validation/ngsim-field-v2-snapshot-2026-10-26.zip",
+      "stage": "reserved",
+      "expected_episodes": 12,
+      "primary": true,
+      "sha256": "ab15619a85aec99595ba9118932a85e88cc551f1ce31838023324579f6ac0e45"
+    },
+    {
+      "id": "v1-reserved",
+      "archive": "hyperbolic-time-chamber/docs/validation/ngsim-following-discharge-snapshot-2026-10-26.zip",
+      "stage": "reserved",
+      "expected_episodes": 12,
+      "primary": false,
+      "sha256": "4dda769b8b322c48e563ec78b25a49b71db275f82b383bee30e00df264f233aa"
+    },
+    {
+      "id": "v1-development",
+      "archive": "hyperbolic-time-chamber/docs/validation/ngsim-following-discharge-snapshot-2026-10-26.zip",
+      "stage": "development",
+      "expected_episodes": 4,
+      "primary": false,
+      "sha256": "4dda769b8b322c48e563ec78b25a49b71db275f82b383bee30e00df264f233aa"
+    }
+  ],
+  "physics": {
+    "stepSeconds": 0.1,
+    "speedLimitKmh": 56.327040000000004,
+    "maxAcceleration": 2.6,
+    "maxDeceleration": 4.5,
+    "minGap": 2,
+    "reactionTime": 1
+  },
+  "variants": [
+    {
+      "id": "deterministic",
+      "sigma": 0,
+      "seeds": [
+        42
+      ]
+    },
+    {
+      "id": "stochastic",
+      "sigma": 0.5,
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ]
+    }
+  ],
+  "source": {
+    "name": "USDOT/FHWA NGSIM Lankershim Boulevard",
+    "url": "https://ops.fhwa.dot.gov/trafficanalysistools/ngsim.htm",
+    "postedSpeedSource": "https://ops.fhwa.dot.gov/publications/fhwahop08054/sect7.htm"
+  },
+  "design": {
+    "selection": "All 28 retained selected episodes, without error-based exclusions. Preserve cohort labels and original unmet field sample targets. Primary summaries use only v2; v1 groups are supporting diagnostics.",
+    "causality": "Both simulators receive the head leader at the start of each 0.1 s interval, using only the observed prior-frame position and causal past-window speed. Only followers are scored. Followers are initialized once, then evolve autonomously; no future follower observations enter dynamics.",
+    "sumoInitialization": "Insert at safe temporary positions for one unscored setup step; reset positions and previous speeds to the shared initial state, and never reposition followers again. Retain the time-origin offset and exact initial-state checks.",
+    "sumoModel": "Krauss, 1 lane, fixed speedFactor=1/speedDev=0, no rerouting or teleports; observed head speed is controlled externally. SUMO emergencyDecel=9 m/s2 is recorded as an implementation difference.",
+    "htcModel": "Current production DefaultMicroSimulationStrategy on one virtual 100 km Link, retainExits spacing guard enabled. No actor-runtime or network scheduling claim.",
+    "measurement": "Position RMSE excludes initialization. Primary speed error applies the same causal 1 s least-squares position-slope operator to predicted and observed positions, sharing the observed initialization prefix. Annotated NGSIM speeds and accelerations are diagnostics. Queue crossing times use the same fixed station and linear interpolation; missing predicted crossings remain coverage failures.",
+    "stochastic": "Score every seed separately then average episode metrics across the five fixed seeds. Ensemble bands visualize seed spread, not confidence intervals or observed measurement uncertainty. Never select the best seed.",
+    "uncertainty": "Paired episode bootstrap, 10000 resamples, seed 20261116, reported separately for following/queue. Same-site dependence limits interpretation; no new acceptance threshold.",
+    "timing": "Single allowed CPU for both replay processes. Report actual process/setup/control/replay durations and SUMO TraCI time separately. Component replay timings do not rank whole-network actor runtimes.",
+    "scope": "Conditional longitudinal following and queue-release response. No autonomous full-corridor, signal-phase, right-of-way, lane-change, route-choice or city-demand validation. No physical parameter calibration on these observations."
+  },
+  "thresholds": null
+}

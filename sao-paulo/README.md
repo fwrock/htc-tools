@@ -228,3 +228,16 @@ python3 tests/run_smoke.py --output-root /tmp/htc-sp-smoke-new --validate-only
 ```
 
 The smoke check derives expected trips and bus activations from converted actors, then checks reports for person completion, completed car journeys, bus boarding, subway traversal, and engine completion. Read [VALIDATION.md](VALIDATION.md) for the retained 2026-10-27 result and scope. Passing a small fixture does not validate São Paulo demand, network calibration, optimistic execution, or city-scale performance.
+
+## SimEDaPE road metadata
+
+Generated scenarios include `streets.csv` for JSON and SQLite actor sources. It
+contains generated HTC Link actor IDs, length (m), actual capacity and free speed
+(m/s), so SimEDaPE does not depend on original MATSim/OSM identifiers. Scenario
+extension refreshes this catalogue from the final Link sources. The HTC UI
+simulation catalogue selects it automatically when the management service
+includes the updated catalogue discovery. Keep the repository's `scripts/` and
+`tools/scenario_common/` helpers with these generators.
+
+For existing scenarios and the exact Beluga repair command, see
+[SimEDaPE road metadata repair](../../docs/SIMEDAPE_ROAD_METADATA.md).

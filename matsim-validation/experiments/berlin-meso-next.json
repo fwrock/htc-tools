@@ -1,0 +1,86 @@
+{
+  "id": "berlin-meso-matsim-next",
+  "state": "complete",
+  "runnable": false,
+  "prerequisite": {
+    "status_file": "tools/sumo-conversor/output/berlin-5000-lc-release-v10-20261116/status.json",
+    "required_state": "complete",
+    "note": "Finish and inspect the corrected 5,000-vehicle SUMO/HTC comparison before starting MATSim/MESO simulation. Preserve and diagnose any censored trips or failed audits.",
+    "required_completion_target_met": true
+  },
+  "reference": {
+    "repository": "https://github.com/matsim-scenarios/matsim-berlin",
+    "branch": "release/v6",
+    "commit": "04d23cd1147228543282234befc98f2d0a683cb7",
+    "scenario_version": "6.4",
+    "configuration_url": "https://raw.githubusercontent.com/matsim-scenarios/matsim-berlin/04d23cd1147228543282234befc98f2d0a683cb7/input/v6.4/berlin-v6.4.config.xml",
+    "configuration_sha256": "8b5a50d9116bc94a39d8c303d20b33a0e8a27d41cc64046fd8fdc55926484af9",
+    "java_release": 21,
+    "code_license": "GPL-2.0",
+    "data_license": "CC-BY-4.0"
+  },
+  "stages": [
+    "Pin source network, selected plans, vehicle types, executable and all input hashes.",
+    "Audit source routes and capacity/storage scaling before choosing a bounded cohort.",
+    "Freeze a shared car-demand, fixed-route, fixed-departure, single-day execution benchmark; HTC must use MESO only.",
+    "Run MATSim without iterative behavioral replanning, and HTC on the same converted demand.",
+    "Audit identities, routes, boundaries, missing/unfinished trips and link-flow accounting.",
+    "Generate a current-only comparison report with travel-time/distance/throughput/completion/resource charts.",
+    "Expand to the supported full-day and multimodal population after documenting model and input gaps."
+  ],
+  "source_defaults_to_audit": {
+    "sample": "10pct in published config; repository also documents smaller samples",
+    "coordinate_system": "EPSG:25832",
+    "flow_capacity_factor": 0.1,
+    "storage_capacity_factor": 0.1,
+    "qsim_traffic_dynamics": "kinematicWaves",
+    "qsim_link_dynamics": "PassingQ",
+    "end_time_seconds": 129600,
+    "last_iteration": 500
+  },
+  "constraints": [
+    "Keep this scenario separate from SUMO BeST Berlin; geographical overlap does not establish identical networks or demand.",
+    "Do not compare a replanning MATSim equilibrium with a single fixed-demand HTC run as equivalent experiments.",
+    "Preserve or explicitly quantify flow capacity, storage capacity, free speeds, lanes, vehicle/PCU definitions, queue discharge, spillback and priority differences.",
+    "No silent trimming, failed-agent deletion, artificial route substitution, parameter calibration or observed-results-based acceptance thresholds.",
+    "No new simulator runs, heavy builds or large data transfers while the current timing experiment is running."
+  ],
+  "remaining_preflight": [
+    "Check official 1pct input sizes and availability and local memory/disk feasibility.",
+    "Check retained route completeness, trip endpoint semantics and plan timing.",
+    "Audit the existing MATSim converter against exact-route MESO benchmark requirements.",
+    "Check production HTC MESO capacity/storage/queue semantics before claiming parameter alignment.",
+    "Implement and verify a fresh paired runner and MATSim event reader."
+  ],
+  "metrics": [
+    "Selected/inserted/completed/failed/censored vehicle and trip coverage",
+    "Paired trip travel-time bias, MAE, RMSE and percentiles",
+    "Route distance and departure/arrival timing alignment",
+    "Link entry/exit counts and time-binned flow/travel time",
+    "Queue and throughput differences where both outputs support equivalent measurements",
+    "Wall time, CPU, peak RSS and output volume; separate loading/replanning/reporting costs"
+  ],
+  "prerequisite_satisfied": true,
+  "previous_comparison_report": "tools/sumo-conversor/output/berlin-5000-lc-release-v10-20261116/report/REPORT.html",
+  "execution_protocol": "tools/matsim-validation/protocols/berlin-car-meso-v1.json",
+  "execution_status": "tools/matsim-validation/output/berlin-meso-v1-20261116/status.json",
+  "input_audit": {
+    "eligible_car_trips": 52093,
+    "selected_car_trips": 5000,
+    "route_union_links": 88471,
+    "departure_range_seconds": [
+      4,
+      27378
+    ],
+    "endpoint_preflight_passed": true,
+    "accounting_tests_passed": 6
+  },
+  "pilot": {
+    "completed_in_each": 200,
+    "route_alignment_passed": true,
+    "journey_time_mae_s": 292.755
+  },
+  "current_report": "tools/matsim-validation/output/berlin-meso-v1-20261116/current-5000/report/REPORT.html",
+  "paired_completed": 5000,
+  "route_alignment_passed": true
+}

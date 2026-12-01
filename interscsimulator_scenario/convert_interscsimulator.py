@@ -1527,6 +1527,13 @@ def write_outputs(
                 )
                 json_fp.unlink()
 
+    # All JSON/SQLite actor sources now exist; use the common metadata contract.
+    tools_dir = str(Path(__file__).resolve().parent.parent)
+    if tools_dir not in sys.path:
+        sys.path.insert(0, tools_dir)
+    from scenario_common.streets import write_streets_csv
+    write_streets_csv(output_dir)
+
 
 # ---------------------------------------------------------------------------
 # CLI

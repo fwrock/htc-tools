@@ -1,0 +1,50 @@
+{
+  "id": "berlin-5000-random-v8-20261115",
+  "name": "Berlin BeST: current 5,000-vehicle seeded-driver comparison",
+  "output": "tools/sumo-conversor/output/berlin-5000-random-v8-20261115",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": [
+    "tools/sumo-conversor/input/berlin/berlin.rou.gz"
+  ],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "mobil",
+    "signals": "preserve",
+    "micro_entry": "queued",
+    "vehicle_parameters": "source",
+    "speed_factors": "reference",
+    "driver_randomness": "source"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/native-random-v8-execution-20261115/engine.jar",
+    "sha256": "5fcde9625017d03663749ccfba58d47b077d1c64ff052bc8512af82c588d533a",
+    "base_port": 23700,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Development comparison of the same Berlin cohort with source sigma and seeded per-physics-step driver imperfection",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "Current experiment only. Same first 5,000 passenger vehicles, source departures/routes/driver speed factors, five-hour horizon and 0.1 s runtime/physics clocks. Source sigma is imported; native per-vehicle/physical-step counter draws use the configured HTC seed and differ from SUMO RNG samples. No error threshold or scientific/empirical equivalence claim. The completed source reference is reused only after exact demand, input hashes, effective configuration, output hashes and SUMO version checks; native inputs and HTC execution are new."
+  },
+  "reuse_reference_from": "tools/sumo-conversor/output/berlin-5000-driver-v7-20261115/scenario"
+}

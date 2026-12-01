@@ -1,0 +1,53 @@
+{
+  "id": "berlin-car-meso-v4-direct-20261117",
+  "classification": "Descriptive development comparison of derived fixed-route car demand; not full calibrated multimodal Berlin or empirical validation",
+  "repository_commit": "04d23cd1147228543282234befc98f2d0a683cb7",
+  "matsim_version": "2025.0-PR3653",
+  "population_sample": "Official Berlin v6.4 1pct plans",
+  "vehicles": 5000,
+  "pilot_vehicles": 200,
+  "seed": 42,
+  "departure_window": [
+    0,
+    86400
+  ],
+  "horizon_seconds": 129600,
+  "capacity_factor": 0.01,
+  "storage_factor": 0.01,
+  "origin_link_position": "end",
+  "selection": "All selected-plan car legs with explicit whole-second departures in the window and connected network routes of at least two distinct boundary links. Stable order by departure, source person ID and plan-element index. Retain repeated intermediate roads. First 5000, with first 200 as a pipeline pilot; no outcome-based exclusion or calibration.",
+  "demand": "One independent car-trip agent and vehicle per selected source leg. Both simulators use the same reduced route-union graph, original scheduled departures, road sequence and source geometry/free speeds. Source person/vehicle daily-chain constraints, background traffic and other modes are absent in both. No iterative replanning or rerouting; MATSim iteration zero only.",
+  "native_capacity_mapping": "Explicit flowVehiclesPerHour = source hourly capacity * flow factor. storageVehicles = max(1, ceil(length * source lanes / source cell size * storage factor)). Preserve the legacy capacity value as a separate density-speed reference. Native origin-end admission consumes the same bounded fractional flow credit as discharge; it is not a full QSim exit-buffer or kinematic-wave implementation.",
+  "reference": "MATSim queue simulation: kinematicWaves, PassingQ, one-second time step, source car type including access/egress attributes, stuckTime 30 s with removal disabled, no signals added. Flow and storage factors both 0.01.",
+  "native": "HTC density-based Car MESO with opt-in separate flow/storage limits, checkpointed deferred replies and zero-distance origin-end admission. One-second clock. Physical road routes exclude the initial boundary from distance; later road revisits remain physical. Native Link entry queues do not retain upstream spillback footprints. Final destination arrivals are identified from the entry next-link hint, checkpointed, and release storage without consuming through-flow credit. Origin and ordinary through-flow metering remain enabled.",
+  "input_validation": "Verify source checksums and commit; check every selected road/mode, exact endpoint encoding, connectivity, timing and global ID uniqueness. Disable MATSim's SCC network-cleaner check for the deliberate fixed-route cutout; retain explicit per-route validation and post-run sequence audits. Do not add return links or silently reroute to force a strongly connected graph.",
+  "measurements": "Account for every selected ID, including failed and censored trips. Primary journey time is arrival minus shared scheduled departure; also record actual traffic-entry delay and traffic duration. Distance is completed physical link traversal after the origin activity link. Close the destination interval from MATSim vehicle-leaves-traffic, since it emits no final left-link event. Audit ordered entries and exits including repeats. Missing trips never disappear from denominators; paired error statistics use completed pairs and state their coverage.",
+  "timing": "Sequential runs, one JVM per simulator, maximum heap 4 GiB and four logical processors visible to both. MATSim QSim/global worker count is four; HTC one conservative LTM with four visible processors. Record commands, executable hashes, wall/CPU/peak RSS and output volume, separate input preparation and model loading. Host workload and different reporting costs limit a general speed ranking.",
+  "report": "Current 5000-trip results only, with completion, duration, distance, departure/arrival, link-flow, queue/throughput, CPU/memory and runtime charts. Pilot has separate outputs; do not pool it as an independent cohort. List unsupported model aspects explicitly.",
+  "acceptance": {
+    "selected_trip_count": 5000,
+    "source_route_and_identity_alignment_required": true,
+    "travel_time_equivalence_threshold": null,
+    "full_network_completion_claim_only_after_observation": true
+  },
+  "limitations": [
+    "Derived car-only subset and route-union graph are not the complete calibrated Berlin scenario.",
+    "Same numerical capacity parameters do not establish queue, storage, spillback or merge-priority equivalence.",
+    "HTC integer lane rounding and per-link travel-time ceiling remain explicit.",
+    "This comparison uses simulated MATSim trajectories as reference, not real-world measurements.",
+    "No scientific threshold, source-flow fitting or reporting-based case deletion.",
+    "Source numeric capacity remains the legacy density-speed reference, separate from new physical storage and rate limits.",
+    "Native geometric storage rounding and QSim kinematic-wave storage floors can differ.",
+    "Native shared flow credit, origin holding buffer and Link-entry queues do not reproduce all QSim exit-buffer ordering, retained upstream spillback or merge priorities.",
+    "Destination arrival no longer uses discharge credit; other native density, origin-buffer, storage and merge semantics still differ from QSim."
+  ],
+  "native_capacity_model": "separate",
+  "effective_cell_size_m": 7.5,
+  "native_jar": "/home/dean/workspace/phd/htc-platform/hyperbolic-time-chamber/target/scala-3.3.5/hyperbolic-time-chamber-3.9.0.jar",
+  "native_jar_sha256": "b78f334aa16efa30f023b9e82a7467a2683f55d71e3b956f5f7bd0965efa8023",
+  "native_destination_arrivals": "unmetered",
+  "regression_protocol": "tools/matsim-validation/protocols/native-meso-flow-storage-v3-destination.json",
+  "native_conservative_transport": "direct",
+  "parent_protocol": "berlin-car-meso-v3-destination.json",
+  "change_from_parent": "Execution transport only: direct conservative, unchanged demand, model parameters, selection and measurement criteria."
+}

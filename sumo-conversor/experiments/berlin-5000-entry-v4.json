@@ -1,0 +1,47 @@
+{
+  "id": "berlin-5000-entry-v4-20261114",
+  "name": "Berlin BeST: current 5,000-vehicle queued-entry comparison",
+  "output": "tools/sumo-conversor/output/berlin-5000-entry-v4-20261114",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": [
+    "tools/sumo-conversor/input/berlin/berlin.rou.gz"
+  ],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "mobil",
+    "signals": "preserve",
+    "micro_entry": "queued"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/native-entry-v4-execution-20261114/engine.jar",
+    "sha256": "146472918a8323ac823cb2072085c12c196f2ac8b7e1658ebf51827e3a38c44f",
+    "base_port": 20700,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Correctness regression of the inspected 5,000-vehicle cohort after queued-entry correction",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "Current experiment only. The same original 5,000 source vehicles, departure times, routes, physical settings and five-hour horizon are retained. A completed SUMO reference is reused only after exact demand, source-input hashes, effective options and version checks. This inspected cohort is a development regression; fresh native-control v4 operational acceptance is separate. No independent scientific SUMO equivalence claim."
+  },
+  "reuse_reference_from": "tools/sumo-conversor/output/berlin-5000-original-times-20261114/scenario"
+}

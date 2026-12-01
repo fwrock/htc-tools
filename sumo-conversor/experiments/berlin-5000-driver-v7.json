@@ -1,0 +1,48 @@
+{
+  "id": "berlin-5000-driver-v7-20261115",
+  "name": "Berlin BeST: current 5,000-vehicle source-paired driver comparison",
+  "output": "tools/sumo-conversor/output/berlin-5000-driver-v7-20261115",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": [
+    "tools/sumo-conversor/input/berlin/berlin.rou.gz"
+  ],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "mobil",
+    "signals": "preserve",
+    "micro_entry": "queued",
+    "vehicle_parameters": "source",
+    "speed_factors": "reference"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/native-speed-v7-execution-20261115/engine.jar",
+    "sha256": "aab82a934a08a16ffc6607a44882230223cfec5296c70319e3be451a33f5a8f2",
+    "base_port": 21500,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Development comparison of the same Berlin cohort with source following parameters and source-paired driver speed factors",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "Current experiment only. Same first 5,000 source passengers, original departure times and road routes, 0.1 s physics/runtime clocks and five-hour horizon. Fresh SUMO execution records driver speed factors at 12-digit output precision; verified resolution precedes native input hashing and HTC execution. No travel-time threshold, scientific SUMO equivalence or empirical validity claim."
+  }
+}

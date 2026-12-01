@@ -1,0 +1,4 @@
+# Needed only for HTC Parquet inputs. JSONL, CSV and SUMO XML use the standard library.
+pyarrow>=14
+# Optional diagnostic figures; reports still generate without plotting dependencies.
+matplotlib>=3.6

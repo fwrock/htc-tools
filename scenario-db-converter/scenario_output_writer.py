@@ -10,6 +10,7 @@ shape, not a per-tool variant:
       GENERATION_REPORT.md
       scenario_metadata.json
       simulation.json
+      streets.csv          (HTC Link IDs; length m, capacity, free speed m/s)
       data/
         city_map.json
         <group>_<n>.json   (sharded actor records, one series per actor type: nodes_0.json,
@@ -29,6 +30,10 @@ own writers are intentionally left as-is for now (they already produce conforman
 large, well-exercised pieces of code with no defect to fix — swapping their internals to call
 through here is a separate, lower-urgency refactor to avoid format drift #2 the same way, not a
 correctness fix).
+
+After writing all actor sources and the manifest, call
+`scenario_common.streets.write_streets_csv(output_dir)` to finalize the SimEDaPE
+road catalogue. Run this after SQLite conversion so manifest paths are readable.
 
 Actor items are expected in the platform's standard shape (identical across every generator
 verified so far — sao-paulo, toulouse, interscsimulator):
@@ -149,12 +154,15 @@ def build_simulation_json(
     random_seed: int = 42,
     warmup_targets: Optional[List[str]] = None,
     post_load_registration_classes: Optional[List[str]] = None,
+    settings: Optional[Dict[str, Any]] = None,
 ) -> dict:
     """Build the simulation.json payload. `group_counts` is the dict returned by
     `shard_and_write_actors`. `docker_base` is the base path used inside Docker for
     dataSource.info.path references, e.g. "/app/hyperbolic-time-chamber/simulations/input"
     (matching sao-paulo's/toulouse's --docker-base default) — the final path is
     f"{docker_base}/{scenario_id}/data/{group}_{i}.{ext}".
+    `settings` carries nested or dotted htc.* engine overrides in simulation.json;
+    omitted values retain engine/deployment defaults.
     """
     ext = "db" if output_format == "sqlite" else "json"
     base = f"{docker_base}/{scenario_id}/data"
@@ -196,6 +204,7 @@ def build_simulation_json(
         "duration": end_tick - start_tick,
         "tickDuration": tick_duration,
         "randomSeed": random_seed,
+        "settings": settings or {},
         "actorsDataSources": sources,
         "cityMapFile": f"{base}/city_map.{ext}",
         "warmupTargets": warmup_targets or ["org.interscity.htc.model.hybrid.util.CityMapUtil#warmUp"],

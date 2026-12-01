@@ -56,7 +56,7 @@ def main():
         (root/'signal_checks.json').write_text(json.dumps({'enabled': args.signals}))
         htc = args.htc_root.resolve()
         jar = args.jar or htc/'target/scala-3.3.5/hyperbolic-time-chamber-3.2.0.jar'
-        command = [sys.executable, str(htc/'scripts/scenario/run_cluster_validation.py'), '--jar', str(jar),
+        command = [sys.executable, str(htc.parent/'htc-scenarios/scripts/scenario/run_cluster_validation.py'), '--jar', str(jar),
                    '--simulation', str(cfg.output_dir/'simulation.json'), '--output', str(root/'runtime'),
                    '--base-port', str(args.base_port), '--nodes', '1', '--timeout', '90']
         (root/'command.json').write_text(json.dumps(command,indent=2))

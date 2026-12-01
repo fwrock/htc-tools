@@ -1,0 +1,50 @@
+{
+  "id": "berlin-5000-lc-release-v10-20261116",
+  "name": "Berlin BeST: current HTC lane-release correction versus SUMO, 5,000 original vehicles",
+  "output": "tools/sumo-conversor/output/berlin-5000-lc-release-v10-20261116",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": [
+    "tools/sumo-conversor/input/berlin/berlin.rou.gz"
+  ],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "lc2013",
+    "signals": "preserve",
+    "micro_entry": "queued",
+    "vehicle_parameters": "source",
+    "speed_factors": "reference",
+    "driver_randomness": "source"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/native-lc2013-release-v10-20261116/engine.jar",
+    "sha256": "4886c7f4758a9843cd453f0529229a50dc40a0bd5047fb5fbb35c0e00bf0fbb4",
+    "base_port": 25100,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Development rerun after correcting LC2013-style cooperation that held an exit-compatible neighbour beside a wrong-lane requester.",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "Current experiment only. Same first 5,000 original Berlin passenger vehicles, original departures, fixed routes, imported signals, source driver parameters, sigma and paired speed factors, 0.1 s clocks and 18,000 s horizon. This native engine corrects the short-road cooperation priority so a compatible blocker can clear its lane. It does not implement full SUMO LC2013. The identical SUMO reference from the immediately preceding fresh run is reused only after demand, input, effective-configuration, version and checksum verification. The monitor streams Prometheus responses instead of retaining all bodies in memory; native model reporting cadence is unchanged. Preserve every censored or failed vehicle. Unit and bounded operational tests do not establish full-network completion; that result is determined by this run. No fitting or empirical-equivalence assertion."
+  },
+  "reuse_reference_from": "tools/sumo-conversor/output/berlin-5000-current-20261116/scenario"
+}

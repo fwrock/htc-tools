@@ -5,3 +5,6 @@
 */.pytest_cache
 */examples
 toulouse_raw_unused
+__pycache__/
+*.py[cod]
+.pytest_cache/

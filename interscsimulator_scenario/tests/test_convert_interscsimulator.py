@@ -952,3 +952,16 @@ def test_end_to_end_sqlite_output_matches_scenario_db_converter_schema(tmp_path)
     assert actor_count > 0
     assert "hybrid.actor.Node" in type_actors
     assert "hybrid.actor.Link" in type_actors
+
+
+@pytest.mark.parametrize("fmt", ["json", "sqlite"])
+def test_output_package_includes_authoritative_simedape_road_catalogue(tmp_path, fmt):
+    import csv
+    actors = [{"id": "1000000", "typeActor": "hybrid.actor.Link",
+               "data": {"dataType": "model.hybrid.entity.state.LinkState", "content": {"length": 123, "capacity": 456,
+                                                      "freeSpeed": 36, "speedLimit": 36}}}]
+    conv.write_outputs(tmp_path, {"nodes": [], "edges": [], "directed": True}, actors,
+                       fmt=fmt, scenario_name="metadata")
+    with (tmp_path / 'streets.csv').open() as stream:
+        rows = list(csv.DictReader(stream, delimiter=';'))
+    assert rows == [{'link': '1000000', 'length': '123.0', 'capacity': '456.0', 'freespeed': '10.0'}]

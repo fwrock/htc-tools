@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${TITLE}</title>
+  <style>
+    :root { --ink:#173044; --muted:#53697b; --line:#dce5e9; --navy:#102d40; --teal:#087f81; --paper:#fff; --amber:#94521f; --bg:#f3f6f7; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:#086f77; text-underline-offset:3px; }
+    a:hover { color:#094657; }
+    .shell { max-width:1260px; margin:auto; padding:0 30px; }
+    .topline { background:var(--navy); color:#e7f0f2; font-size:12px; letter-spacing:.06em; padding:13px 0; }
+    .topline .shell { display:flex; justify-content:space-between; gap:15px; }
+    .hero { background:linear-gradient(120deg,#fff 40%,#e9f2f3); border-bottom:1px solid var(--line); }
+    .hero .shell { padding-top:44px; padding-bottom:32px; }
+    .eyebrow,.small-label { text-transform:uppercase; letter-spacing:.11em; font-size:11px; font-weight:750; color:var(--teal); }
+    .hero-grid { display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:42px; align-items:center; }
+    h1 { font-size:clamp(30px,3.3vw,45px); line-height:1.17; letter-spacing:-.035em; margin:12px 0 18px; max-width:850px; }
+    h2 { margin:0; font-size:23px; line-height:1.3; letter-spacing:-.02em; }
+    h3 { font-size:17px; line-height:1.45; margin:10px 0 18px; }
+    p { margin:12px 0; }
+    .lead { font-size:21px; line-height:1.55; max-width:810px; }
+    .muted,.fine,small,figcaption { color:var(--muted); }
+    .fine,figcaption { font-size:12px; }
+    .candidate { max-width:850px; font-size:13px; }
+    .verdict { border-left:3px solid #b37338; background:#fffaf2; padding:20px 22px; border-radius:0 8px 8px 0; }
+    .verdict b { display:block; color:#754017; font-size:16px; margin-bottom:10px; }
+    .verdict p { font-size:13px; margin:0; }
+    nav { display:flex; flex-wrap:wrap; gap:7px 22px; margin-top:28px; font-size:13px; }
+    nav a { text-decoration:none; font-weight:650; }
+    main { padding-top:26px; padding-bottom:50px; }
+    .cards { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:26px; }
+    .metric-card { background:var(--paper); border:1px solid var(--line); border-top:3px solid var(--teal); border-radius:9px; padding:20px; }
+    .metric-card span,.metric-card small { display:block; }
+    .metric-card span { font-size:12px; color:var(--muted); font-weight:700; }
+    .metric-card strong { display:block; font-size:32px; line-height:1.2; margin:13px 0 12px; letter-spacing:-.03em; font-variant-numeric:tabular-nums; }
+    .metric-card small { font-size:11px; }
+    section { border:1px solid var(--line); border-radius:10px; padding:28px; background:var(--paper); margin:22px 0; scroll-margin-top:20px; }
+    .section-heading { display:flex; align-items:center; gap:13px; margin-bottom:22px; }
+    .section-index { min-width:30px; color:#698491; font-size:12px; font-weight:750; letter-spacing:.08em; }
+    .two-col { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:26px; }
+    .change-card { border:1px solid var(--line); border-radius:7px; padding:18px 22px; }
+    .change-card h3 { margin-top:0; }
+    .bar-row { display:grid; grid-template-columns:60px minmax(0,1fr) 90px; gap:10px; align-items:center; font-size:12px; margin:13px 0; }
+    .bar-row b { text-align:right; font-variant-numeric:tabular-nums; }
+    .bar-track { height:13px; background:#eff3f5; border-radius:2px; overflow:hidden; }
+    .bar-track i { display:block; height:100%; min-width:1px; }
+    .bar-track .old { background:#8c9dab; }
+    .bar-track .current { background:var(--teal); }
+    .change-card .muted { font-size:12px; margin-bottom:0; }
+    .callout { margin:22px 0 0; background:#f6f8fa; border-left:3px solid #7a93a3; padding:16px 19px; font-size:13px; }
+    .callout b { display:block; margin-bottom:4px; }
+    .audit-grid>div { padding:6px 0; }
+    .audit-grid>div+div { border-left:1px solid var(--line); padding-left:26px; }
+    .large-number { font-size:48px; line-height:1.2; margin:26px 0 17px; font-weight:700; letter-spacing:-.035em; }
+    .large-number span { font-size:19px; font-weight:500; letter-spacing:0; }
+    .tag { display:inline-block; border-radius:4px; font-size:12px; font-weight:700; padding:4px 9px; }
+    .verified { background:#e8f5f1; color:#146857; }
+    .unresolved { background:#fff2df; color:var(--amber); }
+    .table-wrap { overflow-x:auto; margin:14px 0; }
+    table { border-collapse:collapse; width:100%; font-size:12px; font-variant-numeric:tabular-nums; }
+    th,td { text-align:right; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:#415d70; font-weight:700; background:#f1f5f7; white-space:nowrap; }
+    td:first-child,th:first-child { text-align:left; }
+    .text-table th,.text-table td { text-align:left; }
+    .text-table td { min-width:120px; }
+    tbody tr:hover { background:#f6fafb; }
+    .settings { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; margin:0 0 18px; }
+    .settings>div { padding:13px 0; border-bottom:1px solid var(--line); }
+    dt { font-size:11px; color:var(--muted); }
+    dd { margin:5px 0 0; font-size:13px; font-weight:650; overflow-wrap:anywhere; }
+    figure { margin:18px -10px 0; }
+    figure img { display:block; width:100%; height:auto; }
+    figcaption { padding:10px; line-height:1.6; }
+    details { margin-top:20px; }
+    summary { font-size:13px; font-weight:700; cursor:pointer; padding:10px 0; }
+    .stat-line { display:flex; flex-wrap:wrap; gap:12px 25px; padding:14px 18px; background:#f1f6f7; border-radius:6px; font-size:13px; }
+    .toolbar { display:flex; gap:14px; align-items:end; flex-wrap:wrap; margin:20px 0 12px; }
+    .toolbar label { display:flex; flex-direction:column; gap:5px; font-size:12px; font-weight:650; }
+    input,select,button { font:inherit; color:var(--ink); background:white; border:1px solid #b9cbd3; border-radius:5px; padding:9px 12px; }
+    input { min-width:220px; }
+    button { cursor:pointer; font-size:12px; font-weight:650; }
+    button:hover { background:#eaf4f5; }
+    button:disabled { opacity:.45; cursor:default; }
+    :focus-visible { outline:3px solid #16a3ad; outline-offset:3px; }
+    .pagination { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:15px; font-size:12px; margin-top:16px; }
+    .pagination>div { display:flex; gap:8px; }
+    .positive { color:#924f2b; }
+    .negative { color:#146a79; }
+    ul { padding-left:20px; }
+    li { margin:8px 0; }
+    .downloads { display:flex; gap:12px; flex-wrap:wrap; margin:18px 0; }
+    .downloads a { border:1px solid #c4d6dc; border-radius:5px; padding:8px 12px; text-decoration:none; font-size:12px; font-weight:700; }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:11px; padding:18px; background:#f2f6f8; }
+    footer { color:var(--muted); border-top:1px solid var(--line); padding:18px 0; font-size:11px; }
+    .empty { color:var(--muted); padding:20px 0; }
+    [hidden] { display:none !important; }
+    @media(max-width:900px) { .hero-grid { grid-template-columns:1fr; gap:16px; } .verdict { max-width:none; } .cards { grid-template-columns:repeat(2,minmax(0,1fr)); } .settings { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media(max-width:640px) { .shell { padding-left:15px; padding-right:15px; } .hero .shell { padding-top:28px; } section { padding:20px 16px; } .two-col { grid-template-columns:1fr; gap:15px; } .audit-grid>div+div { border-left:0; border-top:1px solid var(--line); padding:22px 0 0; } .metric-card { padding:15px; } .metric-card strong { font-size:25px; } .settings { grid-template-columns:1fr; } .bar-row { grid-template-columns:55px minmax(0,1fr) 85px; } .topline .shell { flex-direction:column; gap:2px; } .lead { font-size:18px; } .toolbar label { width:100%; } .toolbar input,.toolbar select { width:100%; } }
+    @media print { body { background:white; font-size:10px; } .shell { max-width:none; padding:0; } .topline { background:white; color:var(--ink); border-bottom:1px solid var(--line); } .hero { background:white; } .hero .shell { padding-top:20px; padding-bottom:18px; } .hero-grid { grid-template-columns:1fr; gap:10px; } h1 { font-size:29px; } .lead { font-size:16px; } nav,.toolbar,.pagination>div,.downloads { display:none; } section { border:0; border-top:1px solid var(--line); padding:18px 0; border-radius:0; } h2,h3,.section-heading { break-after:avoid; } figure,.metric-card,.change-card,tr { break-inside:avoid; } .metric-card strong { font-size:23px; } .cards { grid-template-columns:repeat(4,1fr); gap:8px; } .metric-card { padding:12px; } .table-wrap { overflow:visible; } th,td { padding:6px; font-size:9px; } .text-table td { min-width:0; } a { color:inherit; } details { display:block; } }
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="shell"><span>HTC / SUMO · Simulation evidence</span><span>Report ${VERSION} · One run pair</span></div></div>
+  <header class="hero"><div class="shell">
+    <div class="hero-grid"><div><div class="eyebrow">Trip-level comparison</div><h1>${TITLE}</h1><p class="lead">${HEADLINE}</p><p class="candidate muted">Reference: SUMO · Candidate: ${CANDIDATE}</p></div>
+      <aside class="verdict" aria-label="Interpretation"><b>${STATUS}</b><p>${STATUS_NOTE}</p></aside></div>
+    <nav aria-label="Report sections">${HISTORY_NAV}<a href="#distance">Distance &amp; route audit</a><a href="#time">Travel time</a><a href="#expanded-charts">Expanded charts</a><a href="#differences">Remaining differences</a><a href="#vehicles">Vehicle explorer</a><a href="#method">Method &amp; exports</a></nav>
+  </div></header>
+  <main class="shell">
+    <div class="cards">${CARDS}</div>
+    ${HISTORY}
+    <section id="distance"><div class="section-heading"><span class="section-index">${INDEX_DISTANCE}</span><h2>Distance agreement and physical route accounting</h2></div>
+      ${AUDIT}
+      ${DISTANCE_CHART}
+      <div class="callout"><b>Waiting time remains a separate discrepancy.</b> Reported mean waiting time is ${WAIT_SUMO} s in SUMO and ${WAIT_HTC} s in the candidate. The chart describes reported components; it does not prove which model difference caused the travel-time error.</div>
+    </section>
+    <section id="time"><div class="section-heading"><span class="section-index">${INDEX_TIME}</span><h2>Travel-time agreement</h2></div>
+      <div class="stat-line"><span><b>P95 absolute duration error:</b> ${P95} s</span><span>${DIRECTION}</span></div>
+      ${TRIP_CHART}
+      <h3>Key paired measurements</h3>${PRIMARY_METRICS}
+      <p class="fine">Bias = candidate − SUMO. MAE = mean absolute error. Each row uses only completed trips with both measurements available; N can differ by metric.</p>
+      <details><summary>All metrics, RMSE and normalized errors</summary>${ALL_METRICS}<p class="fine">RMSE weights large errors more strongly. WAPE divides total absolute error by total absolute reference values. A zero reference denominator remains unavailable. Full MAPE denominators are included in comparison.json.</p></details>
+    </section>
+    ${EXPANDED_CHARTS}
+    <section id="differences"><div class="section-heading"><span class="section-index">${INDEX_DIFFERENCES}</span><h2>What still prevents equivalent behavior</h2></div>
+      <dl class="settings">${SETTINGS}</dl>${LIMITATIONS}
+      <details><summary>Complete parity inventory and run notes</summary>${RAW_GAPS}<ul>${NOTES}</ul></details>
+    </section>
+    <section id="vehicles"><div class="section-heading"><span class="section-index">${INDEX_VEHICLES}</span><h2>Inspect individual trips</h2></div>
+      <p class="muted">Search vehicle IDs and sort the measured differences. ${EXPLORER_COUNT} paired completed trips embedded. ${EXPLORER_LIMIT}</p>
+      <div class="toolbar" id="explorer-controls" hidden><label>Vehicle ID<input id="vehicle-search" type="search" placeholder="Find a vehicle…" autocomplete="off"></label>
+        <label>Sort by<select id="vehicle-sort"><option value="absolute-duration">Largest absolute duration error</option><option value="shorter">Shortest candidate relative to SUMO</option><option value="longer">Longest candidate relative to SUMO</option><option value="distance">Largest absolute distance error</option><option value="departure">SUMO departure time</option></select></label>
+        <label>Rows per page<select id="page-size"><option>25</option><option>50</option><option>100</option></select></label></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Vehicle ID</th><th scope="col">SUMO duration (s)</th><th scope="col">Candidate duration (s)</th><th scope="col">Duration Δ (s)</th><th scope="col">Distance Δ (m)</th><th scope="col">Waiting Δ (s)</th></tr></thead><tbody id="vehicle-rows">${EXPLORER_FALLBACK}</tbody></table></div>
+      <div class="pagination"><span id="page-info" aria-live="polite">Showing up to 20 largest duration errors. Enable JavaScript to explore the embedded cohort.</span><div id="page-buttons" hidden><button type="button" id="page-previous">Previous</button><button type="button" id="page-next">Next</button></div></div>
+    </section>
+    <section id="method"><div class="section-heading"><span class="section-index">${INDEX_METHOD}</span><h2>Coverage, method and reproducibility</h2></div>
+      <div class="two-col"><div><h3>Completion coverage</h3>${COVERAGE}<p class="fine">Completion-status disagreements: ${DISAGREEMENTS} vehicle IDs. The cohort is the union of observed and supplied expected IDs. Missing records are not assumed to be insertion failures.</p></div>
+        <div><h3>Acceptance criteria</h3>${CRITERIA}<h3>Input and interpretation notes</h3><ul class="fine">${WARNINGS}</ul></div></div>
+      <details><summary>How to interpret these measurements</summary><ul><li>Errors use trips completed in both outputs. Censored, failed, not-departed and missing records remain in coverage counts.</li><li>All times are simulation seconds. Trip mean speed is reported route distance divided by duration, including stopped time; it is not trajectory speed RMSE.</li><li>Percentiles use linear sample interpolation. They are descriptive statistics, not confidence intervals or acceptance thresholds.</li><li>One run pair does not measure stability across seeds or demand.</li><li>The imported-route audit verifies recorded HTC geometry accounting, separately from SUMO lane-path equivalence and traffic dynamics.</li></ul></details>
+      <details><summary>Input files, run identities and duplicate counts</summary><pre>${SOURCES}</pre></details>
+      <div class="downloads"><a href="REPORT.md">Markdown report</a><a href="vehicles.csv">All vehicles CSV</a><a href="comparison.json">Full comparison JSON</a>${AUDIT_DOWNLOAD}</div>
+      <p class="fine">This HTML embeds its figures and vehicle explorer for offline reading. Export links require the adjacent files.</p>
+    </section>
+    <footer>Generated ${GENERATED}. All measured results describe the supplied run pair. No simulator-validation verdict is inferred from low error alone.</footer>
+  </main>
+  <script type="application/json" id="vehicle-data">${EXPLORER_DATA}</script>
+  <script type="text/javascript">
+    (() => {
+      'use strict';
+      const data = JSON.parse(document.getElementById('vehicle-data').textContent);
+      const search = document.getElementById('vehicle-search'), sort = document.getElementById('vehicle-sort');
+      const size = document.getElementById('page-size'), body = document.getElementById('vehicle-rows');
+      const info = document.getElementById('page-info'), prev = document.getElementById('page-previous'), next = document.getElementById('page-next');
+      let page = 0, filtered = [];
+      const fmt = value => value === null || value === undefined ? '—' : Number(value).toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 });
+      function render(reset) {
+        if (reset) page = 0;
+        const query = search.value.trim().toLowerCase();
+        filtered = data.filter(row => String(row.vehicle_id).toLowerCase().includes(query));
+        const key = sort.value;
+        filtered.sort((a,b) => {
+          if (key === 'shorter') return a.delta_duration-b.delta_duration;
+          if (key === 'longer') return b.delta_duration-a.delta_duration;
+          if (key === 'distance') return Math.abs(b.delta_routeLength || 0)-Math.abs(a.delta_routeLength || 0);
+          if (key === 'departure') return a.reference_depart-b.reference_depart;
+          return Math.abs(b.delta_duration)-Math.abs(a.delta_duration);
+        });
+        const count = Number(size.value), pages = Math.max(1, Math.ceil(filtered.length/count));
+        page = Math.max(0, Math.min(page, pages-1));
+        const start = page*count, visible = filtered.slice(start,start+count);
+        body.replaceChildren();
+        visible.forEach(row => {
+          const tr = document.createElement('tr');
+          ['vehicle_id','reference_duration','candidate_duration','delta_duration','delta_routeLength','delta_waitingTime'].forEach((field,index) => {
+            const td = document.createElement('td');
+            td.textContent = index === 0 ? String(row[field]) : fmt(row[field]);
+            if (field.startsWith('delta_') && row[field] !== null) td.className = row[field] > 0 ? 'positive' : row[field] < 0 ? 'negative' : '';
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+        if (!visible.length) {
+          const tr = document.createElement('tr'), td = document.createElement('td');
+          td.colSpan = 6; td.textContent = 'No vehicle IDs match this search.'; tr.appendChild(td); body.appendChild(tr);
+        }
+        info.textContent = filtered.length ? 'Showing '+(start+1)+'–'+(start+visible.length)+' of '+filtered.length.toLocaleString('en-US')+' trips · Page '+(page+1)+' of '+pages : '0 matching trips';
+        prev.disabled = page === 0; next.disabled = page+1 >= pages;
+      }
+      document.getElementById('explorer-controls').hidden = false;
+      document.getElementById('page-buttons').hidden = false;
+      search.addEventListener('input', () => render(true)); sort.addEventListener('change', () => render(true));
+      size.addEventListener('change', () => render(true)); prev.addEventListener('click', () => { page--; render(false); });
+      next.addEventListener('click', () => { page++; render(false); }); render(true);
+    })();
+  </script>
+</body>
+</html>

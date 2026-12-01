@@ -70,6 +70,7 @@ from pyproj import CRS, Transformer
 from scipy.spatial import cKDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from scenario_common.streets import write_streets_csv
 from scenario_common.parts import add_part_arguments, selected, prepare, extend_scenario
 from scenario_common.traffic_signals import (
     build_signal_actor, clear_signal_nodes, validate_signal_config, wire_signal_nodes,
@@ -3502,6 +3503,7 @@ class HybridInputGenerator:
 
         print("\n  Writing simulation.json …")
         self._write_simulation_json(data_dir)
+        write_streets_csv(cfg.output_dir)
         print("\n" + "=" * 70)
         print("  Done!")
         self._print_summary()

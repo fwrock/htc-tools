@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/matsim-scenarios/matsim-berlin.git",
+  "commit": "04d23cd1147228543282234befc98f2d0a683cb7",
+  "files": [
+    {
+      "file": "berlin-v6.4-1pct.plans.xml.gz",
+      "url": "https://svn.vsp.tu-berlin.de/repos/public-svn/matsim/scenarios/countries/de/berlin/berlin-v6.4/input/berlin-v6.4-1pct.plans.xml.gz",
+      "bytes": 108446324,
+      "sha256": "5d65813823a84d0b9d30db54cca8618d6a8e75179a876dc1b3a07f979b4ea89e"
+    },
+    {
+      "file": "berlin-v6.4-network-with-pt.xml.gz",
+      "url": "https://svn.vsp.tu-berlin.de/repos/public-svn/matsim/scenarios/countries/de/berlin/berlin-v6.4/input/berlin-v6.4-network-with-pt.xml.gz",
+      "bytes": 11911687,
+      "sha256": "5901e334a58f9dc3983f9fb3f266d47fcbd8a1d3e999cdd23ac5fbf4c0dac288"
+    }
+  ]
+}

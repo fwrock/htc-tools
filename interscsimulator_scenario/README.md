@@ -347,3 +347,16 @@ bike-trip synthesis, topology-driven hub selection/line partitioning and synthet
 actor generation, best-effort transitSchedule.xml parsing, and an end-to-end JSON + SQLite
 pass against both `base_scenario` (full, ~4.5k nodes/~7k links/13 signals/~6.4k trips) and
 the mini fixtures.
+
+## SimEDaPE road metadata
+
+Generated scenarios include `streets.csv` for JSON and SQLite actor sources. It
+contains generated HTC Link actor IDs, length (m), actual capacity and free speed
+(m/s), so SimEDaPE does not depend on original MATSim/OSM identifiers. Scenario
+extension refreshes this catalogue from the final Link sources. The HTC UI
+simulation catalogue selects it automatically when the management service
+includes the updated catalogue discovery. Keep the repository's `scripts/` and
+`tools/scenario_common/` helpers with these generators.
+
+For existing scenarios and the exact Beluga repair command, see
+[SimEDaPE road metadata repair](../../docs/SIMEDAPE_ROAD_METADATA.md).

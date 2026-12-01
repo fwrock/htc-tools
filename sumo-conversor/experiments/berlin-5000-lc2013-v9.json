@@ -1,0 +1,50 @@
+{
+  "id": "berlin-5000-lc2013-v9-20261115",
+  "name": "Berlin BeST: current 5,000-vehicle native LC2013-style subset comparison",
+  "output": "tools/sumo-conversor/output/berlin-5000-lc2013-v9-20261115",
+  "source_config": "tools/sumo-conversor/input/berlin/berlin.sumocfg",
+  "route_files": [
+    "tools/sumo-conversor/input/berlin/berlin.rou.gz"
+  ],
+  "conversion": {
+    "begin": 0,
+    "end": 14400,
+    "duration": 18000,
+    "max_vehicles": 5000,
+    "seed": 42,
+    "tick_duration": 0.1,
+    "micro_step": 0.1,
+    "sumo_step": 0.1,
+    "lane_changing": "lc2013",
+    "signals": "preserve",
+    "micro_entry": "queued",
+    "vehicle_parameters": "source",
+    "speed_factors": "reference",
+    "driver_randomness": "source"
+  },
+  "engine": {
+    "jar": "tools/sumo-conversor/output/native-lc2013-v9-execution-20261115/engine.jar",
+    "sha256": "e599ffeb4a34723d54214f6365d1adad217c311693136c39b765487b3f189f44",
+    "base_port": 24500,
+    "timeout_seconds": 14400
+  },
+  "minimum_free_disk_gib": 5,
+  "reporting": {
+    "format": "parquet",
+    "compression": "zstd",
+    "zstd_level": 3,
+    "batch_size": 2000,
+    "row_group_size_mb": 8
+  },
+  "design": {
+    "purpose": "Development comparison of the same Berlin cohort using source sigma, source-paired speed factors and selectable native LC2013-style lane policy",
+    "demand_selection": "First 5,000 passenger vehicles in original departure order; retain original times, routes and vehicle attributes",
+    "departure_window_seconds": 14400,
+    "horizon_seconds": 18000,
+    "expected_selected_vehicles": 5000,
+    "completion_target_in_each_simulator": 5000,
+    "travel_time_error_threshold": null,
+    "interpretation": "Current experiment only. Same first 5,000 original passenger vehicles, departures and fixed road routes; 0.1 s runtime/physics clocks and five-hour horizon. HTC uses the documented LC2013-style supported subset with next-road strategic routing, local cooperation, accumulated speed gain and keep right, not a full SUMO LC2013 port. Source sigma is enabled with native counter draws; source speed factors are paired from verified reference output. Changes since the earlier completed engine include both sigma and lane policy, so no lane-model-only causal claim is made. The completed identical SUMO reference is reused only after input/demand/configuration/version/hash checks. No travel-time threshold, scientific or empirical equivalence assertion."
+  },
+  "reuse_reference_from": "tools/sumo-conversor/output/berlin-5000-driver-v7-20261115/scenario"
+}
